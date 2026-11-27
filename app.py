@@ -19,8 +19,11 @@ API_KEY = os.environ.get("GEMINI_API_KEY")
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY environment variable not found. Please add it in Render Settings.")
 
-client = genai.Client(api_key=API_KEY)
-MODEL_NAME = "gemini-flash-lite-latest"
+client = genai.Client(
+    api_key=API_KEY,
+    http_options={"api_version": "v1beta"}
+)
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 # ============================================================
 # 2. GOOGLE SHEETS SETUP
